@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BITVISION - Análise Profissional de Bitcoin</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/luxon@3.3.0/build/global/luxon.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Cabeçalho -->
+        <header id="app-header">
+            <div class="header-content">
+                <div class="logo-container">
+                    <h1><i class="fas fa-chart-line"></i> BITVISION</h1>
+                    <span class="logo-subtitle">Análise Profissional de Bitcoin</span>
+                </div>
+                <div class="header-info">
+                    <div class="btc-price-container">
+                        <span class="price-label">BTC/USD:</span>
+                        <span id="current-btc-price" class="price-value">Carregando...</span>
+                        <span id="btc-change" class="price-change">0.00%</span>
+                    </div>
+                    <div class="market-status">
+                        <span id="market-trend" class="trend-indicator">Tendência: Carregando...</span>
+                    </div>
+                    <div class="last-update">
+                        <i class="fas fa-sync-alt"></i>
+                        <span id="last-update-time">Última atualização: --:--:--</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navegação por abas -->
+        <nav class="tabs-container" id="main-tabs">
+            <button class="tab-button active" data-tab="home">
+                <i class="fas fa-home"></i> Home
+            </button>
+            <button class="tab-button" data-tab="market-analysis">
+                <i class="fas fa-chart-candlestick"></i> Análise de Mercado
+            </button>
+            <button class="tab-button" data-tab="signals">
+                <i class="fas fa-bell"></i> Sinais & Alertas
+            </button>
+            <button class="tab-button" data-tab="strategies">
+                <i class="fas fa-chess-board"></i> Estratégias
+            </button>
+            <button class="tab-button" data-tab="settings">
+                <i class="fas fa-cog"></i> Configurações
+            </button>
+        </nav>
+
+        <!-- Conteúdo das abas -->
+        <main class="content-container">
+            <!-- Aba Home -->
+            <section id="home-tab" class="tab-content active">
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-dollar-sign"></i> Preço do Bitcoin</h3>
+                        <div class="price-display">
+                            <div class="main-price" id="home-btc-price">$--,--</div>
+                            <div class="price-details">
+                                <div class="detail-item">
+                                    <span class="label">Alta 24h:</span>
+                                    <span id="btc-high" class="value">$--,--</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Baixa 24h:</span>
+                                    <span id="btc-low" class="value">$--,--</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Volume 24h:</span>
+                                    <span id="btc-volume" class="value">-- BTC</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-tachometer-alt"></i> Sinais Ativos</h3>
+                        <div class="signals-list" id="active-signals">
+                            <!-- Sinais serão carregados via JavaScript -->
+                            <div class="loading-signals">Carregando sinais...</div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card full-width">
+                        <h3><i class="fas fa-newspaper"></i> Notícias Importantes</h3>
+                        <div class="news-container" id="news-feed">
+                            <!-- Notícias serão carregadas via JavaScript -->
+                            <div class="loading-news">Carregando notícias...</div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-chart-bar"></i> Estatísticas do Mercado</h3>
+                        <div class="market-stats" id="market-stats">
+                            <div class="stat-item">
+                                <span class="label">Dominância BTC:</span>
+                                <span class="value" id="btc-dominance">--%</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="label">Medo e Ganância:</span>
+                                <span class="value" id="fear-greed">--</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="label">Volatilidade 24h:</span>
+                                <span class="value" id="volatility">--%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Aba Análise de Mercado -->
+            <section id="market-analysis-tab" class="tab-content">
+                <div class="chart-controls">
+                    <div class="timeframe-selector">
+                        <button class="timeframe-btn active" data-timeframe="30m">30m</button>
+                        <button class="timeframe-btn" data-timeframe="1h">1h</button>
+                        <button class="timeframe-btn" data-timeframe="4h">4h</button>
+                        <button class="timeframe-btn" data-timeframe="1d">Diário</button>
+                        <button class="timeframe-btn" data-timeframe="1w">Semanal</button>
+                    </div>
+                    <div class="indicators-selector">
+                        <label><input type="checkbox" class="indicator-checkbox" data-indicator="ema9" checked> EMA 9</label>
+                        <label><input type="checkbox" class="indicator-checkbox" data-indicator="ema21" checked> EMA 21</label>
+                        <label><input type="checkbox" class="indicator-checkbox" data-indicator="rsi"> RSI</label>
+                        <label><input type="checkbox" class="indicator-checkbox" data-indicator="atr"> ATR</label>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <canvas id="btc-chart"></canvas>
+                    <div class="projection-note">
+                        <i class="fas fa-info-circle"></i> 
+                        <strong>Projeção estimada baseada em dados reais</strong> - As velas futuras são projeções baseadas em indicadores técnicos e dados históricos
+                    </div>
+                </div>
+                
+                <div class="indicators-display">
+                    <div class="indicator-card">
+                        <h4>EMA 9</h4>
+                        <div id="ema9-value" class="indicator-value">--</div>
+                    </div>
+                    <div class="indicator-card">
+                        <h4>EMA 21</h4>
+                        <div id="ema21-value" class="indicator-value">--</div>
+                    </div>
+                    <div class="indicator-card">
+                        <h4>RSI</h4>
+                        <div id="rsi-value" class="indicator-value">--</div>
+                        <div class="rsi-status" id="rsi-status"></div>
+                    </div>
+                    <div class="indicator-card">
+                        <h4>ATR</h4>
+                        <div id="atr-value" class="indicator-value">--</div>
+                    </div>
+                    <div class="indicator-card">
+                        <h4>Tendência</h4>
+                        <div id="trend-value" class="indicator-value">--</div>
+                    </div>
+                    <div class="indicator-card">
+                        <h4>Próxima Projeção</h4>
+                        <div id="next-projection" class="indicator-value">--</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Aba Sinais & Alertas -->
+            <section id="signals-tab" class="tab-content">
+                <div class="signals-header">
+                    <h2>Sinais de Compra e Venda</h2>
+                    <div class="signals-stats">
+                        <span class="stat-badge buy-signals">Compra: <span id="buy-count">0</span></span>
+                        <span class="stat-badge sell-signals">Venda: <span id="sell-count">0</span></span>
+                        <span class="stat-badge active-signals">Ativos: <span id="active-count">0</span></span>
+                    </div>
+                </div>
+                
+                <div class="signals-container" id="signals-list">
+                    <!-- Sinais serão carregados via JavaScript -->
+                    <div class="loading-container">
+                        <i class="fas fa-spinner fa-spin"></i> Carregando sinais...
+                    </div>
+                </div>
+                
+                <div class="operations-container">
+                    <h3>Operações em Andamento</h3>
+                    <div id="operations-list" class="operations-list">
+                        <!-- Operações serão carregadas via JavaScript -->
+                        <div class="empty-state">Nenhuma operação ativa no momento</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Aba Estratégias -->
+            <section id="strategies-tab" class="tab-content">
+                <div class="strategies-header">
+                    <h2>Minhas Estratégias</h2>
+                    <button id="create-strategy-btn" class="btn-primary">
+                        <i class="fas fa-plus"></i> Nova Estratégia
+                    </button>
+                </div>
+                
+                <div class="strategies-list" id="strategies-container">
+                    <!-- Estratégias serão carregadas via JavaScript -->
+                    <div class="empty-state">
+                        <i class="fas fa-chess-board"></i>
+                        <p>Você ainda não criou nenhuma estratégia</p>
+                        <button id="create-first-strategy" class="btn-primary">Criar Primeira Estratégia</button>
+                    </div>
+                </div>
+                
+                <div class="strategy-editor" id="strategy-editor" style="display: none;">
+                    <!-- Editor de estratégias será carregado dinamicamente -->
+                </div>
+                
+                <div class="export-section">
+                    <button id="export-strategies" class="btn-secondary">
+                        <i class="fas fa-file-excel"></i> Exportar Todas as Estratégias (Excel)
+                    </button>
+                </div>
+            </section>
+
+            <!-- Aba Configurações -->
+            <section id="settings-tab" class="tab-content">
+                <div class="settings-container">
+                    <div class="settings-card">
+                        <h3><i class="fas fa-bell"></i> Preferências de Alertas</h3>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="price-alerts" checked>
+                                Alertas de preço
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="signal-alerts" checked>
+                                Alertas de sinais
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="news-alerts" checked>
+                                Alertas de notícias importantes
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label>Volume mínimo para alerta:</label>
+                            <input type="range" id="alert-volume" min="1" max="10" value="5">
+                            <span id="volume-value">Médio</span>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-card">
+                        <h3><i class="fas fa-globe"></i> Configurações Gerais</h3>
+                        <div class="setting-item">
+                            <label>Moeda padrão:</label>
+                            <select id="currency-select">
+                                <option value="USD" selected>USD - Dólar Americano</option>
+                                <option value="BRL">BRL - Real Brasileiro</option>
+                                <option value="EUR">EUR - Euro</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label>Timezone:</label>
+                            <select id="timezone-select">
+                                <option value="America/Sao_Paulo" selected>Brasília (GMT-3)</option>
+                                <option value="UTC">UTC</option>
+                                <option value="America/New_York">Nova York (GMT-5)</option>
+                                <option value="Europe/London">Londres (GMT+0)</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="auto-update" checked>
+                                Atualização automática ativada
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label>Intervalo de atualização:</label>
+                            <select id="update-interval">
+                                <option value="30">30 segundos</option>
+                                <option value="60" selected>60 segundos</option>
+                                <option value="120">2 minutos</option>
+                                <option value="300">5 minutos</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-card">
+                        <h3><i class="fas fa-palette"></i> Aparência</h3>
+                        <div class="setting-item">
+                            <label>Tema:</label>
+                            <select id="theme-select">
+                                <option value="light" selected>Claro</option>
+                                <option value="dark">Escuro</option>
+                                <option value="auto">Automático (segue sistema)</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label>Densidade de informações:</label>
+                            <select id="density-select">
+                                <option value="compact">Compacta</option>
+                                <option value="normal" selected>Normal</option>
+                                <option value="comfortable">Confortável</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-actions">
+                        <button id="save-settings" class="btn-primary">
+                            <i class="fas fa-save"></i> Salvar Configurações
+                        </button>
+                        <button id="reset-settings" class="btn-secondary">
+                            <i class="fas fa-undo"></i> Restaurar Padrões
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Rodapé -->
+        <footer class="app-footer">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <span>BITVISION © 2024 - Análise Profissional de Bitcoin</span>
+                    <span class="footer-separator">|</span>
+                    <span>Dados em tempo real via APIs confiáveis</span>
+                    <span class="footer-separator">|</span>
+                    <span id="api-status" class="api-status">
+                        <i class="fas fa-circle status-online"></i> API: Conectado
+                    </span>
+                </div>
+                <div class="footer-links">
+                    <a href="#" class="footer-link" id="api-sources-btn">
+                        <i class="fas fa-database"></i> Fontes de Dados
+                    </a>
+                    <a href="#" class="footer-link" id="disclaimer-btn">
+                        <i class="fas fa-exclamation-triangle"></i> Disclaimer
+                    </a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modal de Fontes de Dados -->
+    <div id="api-sources-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-database"></i> Fontes de Dados</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>O BITVISION utiliza exclusivamente dados reais e atualizados das seguintes APIs confiáveis:</p>
+                <ul class="api-list">
+                    <li><i class="fab fa-bitcoin"></i> <strong>Binance API</strong> - Preços em tempo real</li>
+                    <li><i class="fas fa-chart-line"></i> <strong>CoinGecko API</strong> - Dados de mercado</li>
+                    <li><i class="fas fa-newspaper"></i> <strong>CryptoCompare API</strong> - Notícias e dados</li>
+                    <li><i class="fas fa-exchange-alt"></i> <strong>Coinbase API</strong> - Dados de negociação</li>
+                </ul>
+                <div class="api-status-info">
+                    <h4>Status das APIs:</h4>
+                    <div id="api-status-list"></div>
+                </div>
+                <p class="update-info">
+                    <i class="fas fa-info-circle"></i>
+                    <strong>Atualização automática:</strong> Dados são atualizados automaticamente a cada 60 segundos.
+                    Velas são atualizadas conforme novo candle é formado.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="components/header.js"></script>
+    <script src="components/tabs.js"></script>
+    <script src="components/charts.js"></script>
+    <script src="services/api.js"></script>
+    <script src="services/projection.js"></script>
+    <script src="services/strategies.js"></script>
+    <script src="utils/date.js"></script>
+    <script src="utils/formatters.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
